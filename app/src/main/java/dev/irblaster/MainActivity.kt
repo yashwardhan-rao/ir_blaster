@@ -25,11 +25,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             MaterialTheme(colorScheme = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()) {
                 Surface {
-                    var found by remember { mutableStateOf(prefs.getString("found_protocol", null)) }
-                    TestFireScreen(ir, onFound = {
+                    var saved by remember { mutableStateOf(prefs.getString("found_protocol", null)) }
+                    TestFireScreen(ir, onConfirmed = {
                         prefs.edit().putString("found_protocol", it).apply()
-                        found = it
-                    }, found = found)
+                        saved = it
+                    }, saved = saved)
                 }
             }
         }

@@ -163,7 +163,8 @@ object Daikin160 : AcProtocol {
         r.setBit(12, 0, state.power)
         r.setBits(12, 4, 3, mode(state.mode))
         // SwingV: 0xF = auto; otherwise a fixed vane position (1 = lowest .. 5 = highest).
-        r.setBits(13, 4, 4, if (state.swingV) 0xF else 0x3)
+        // 1 is the library's reset default and what the real-remote capture shows.
+        r.setBits(13, 4, 4, if (state.swingV) 0xF else 0x1)
         r.setBits(16, 1, 6, clamp(state.tempC, minTemp, maxTemp) - 10)
         r.setBits(17, 0, 4, fan(state.fan))
         fixChecksum(r)
